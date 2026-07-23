@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-MARBLE - 합정 LP펍 로컬 미션 (Genie's User Journey Map)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">🎲</div>
+                <div class="logo-text">
+                    <h1>K-MARBLE</h1>
+                    <span class="badge">Turn Seoul into Your Game Board</span>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-tab="journey">
+                    <i class="fa-solid fa-route"></i> 사용자 여정 지도 (20 Steps)
+                </button>
+                <button class="nav-btn" data-tab="simulator">
+                    <i class="fa-solid fa-gamepad"></i> K-MARBLE 로컬 미션게임
+                </button>
+                <button class="nav-btn" data-tab="persona">
+                    <i class="fa-solid fa-passport"></i> 지니 (Genie, 스페인)
+                </button>
+            </nav>
+            <div class="header-actions">
+                <button id="btn-export-json" class="action-btn secondary"><i class="fa-solid fa-download"></i> JSON</button>
+                <button id="btn-print" class="action-btn primary"><i class="fa-solid fa-print"></i> 인쇄 / PDF</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- TAB 1: User Journey Map -->
+            <section id="tab-journey" class="tab-pane active">
+                <!-- User Overview -->
+                <div class="overview-card glass-panel">
+                    <div class="target-profile">
+                        <div class="avatar-ring">
+                            <span class="avatar-emoji">🇪🇸</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2>타겟 페르소나: <span class="highlight">지니 Genie (20대 중후반, 스페인)</span></h2>
+                            <p><i class="fa-solid fa-compass"></i> 서울 대표 관광지 탐방 완료 ➔ 현지인이 노는 합정 LP펍 로컬 미션 수행중</p>
+                        </div>
+                    </div>
+                    <div class="journey-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">Hidden Vinyl Night</span>
+                            <span class="stat-label">📍 합정 LP펍 탐험 미션</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">100 K-Coin</span>
+                            <span class="stat-label">🏅 Vinyl Explorer 배지</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">😕 ➔ 😍</span>
+                            <span class="stat-label">혼란 ➔ 최고 만족</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emotional Graph Section -->
+                <div class="graph-section glass-panel">
+                    <div class="section-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> K-MARBLE 감정 변화 곡선 (5 Stages Emotional Flow)</h3>
+                        <div class="graph-legend">
+                            <span class="legend-item delight"><i class="fa-solid fa-circle"></i> 😍/😎 최고만족/성취감 (+2)</span>
+                            <span class="legend-item neutral"><i class="fa-solid fa-circle"></i> 😊/🙂 기대/호기심 (+1)</span>
+                            <span class="legend-item frustration"><i class="fa-solid fa-circle"></i> 😕 혼란/막막함 (-1)</span>
+                        </div>
+                    </div>
+                    <div class="svg-graph-container" id="svg-graph-wrapper">
+                        <svg id="emotion-svg" viewBox="0 0 1200 240" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="curveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#ff5252" />
+                                    <stop offset="25%" stop-color="#ffb74d" />
+                                    <stop offset="50%" stop-color="#00f2fe" />
+                                    <stop offset="75%" stop-color="#8a2be2" />
+                                    <stop offset="100%" stop-color="#ff007f" />
+                                </linearGradient>
+                                <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(255, 0, 127, 0.35)" />
+                                    <stop offset="100%" stop-color="rgba(138, 43, 226, 0.0)" />
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="40" x2="1200" y2="40" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4" />
+                            <line x1="0" y1="120" x2="1200" y2="120" stroke="rgba(255,255,255,0.15)" />
+                            <line x1="0" y1="200" x2="1200" y2="200" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4" />
+
+                            <path id="emotion-area" d="" fill="url(#areaGradient)" />
+                            <path id="emotion-path" d="" fill="none" stroke="url(#curveGradient)" stroke-width="5" />
+                            <g id="emotion-nodes"></g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 20 Steps Detailed Journey Cards -->
+                <div class="journey-section-title">
+                    <h3><i class="fa-solid fa-list-check"></i> 합정 LP펍 로컬 미션 20단계 상세 여정</h3>
+                </div>
+                <div class="journey-steps-container" id="journey-steps-container">
+                    <!-- Dynamic JS rendering of 20 steps -->
+                </div>
+            </section>
+
+            <!-- TAB 2: Interactive K-MARBLE Game -->
+            <section id="tab-simulator" class="tab-pane">
+                <div class="simulator-layout">
+                    <!-- Sidebar -->
+                    <div class="sim-sidebar glass-panel">
+                        <div class="sidebar-title">
+                            <i class="fa-solid fa-gamepad"></i> K-MARBLE 컨트롤러
+                        </div>
+                        
+                        <div class="dice-box">
+                            <div class="dice-display" id="dice-visual">🎲</div>
+                            <button id="btn-roll-dice" class="roll-btn">
+                                <span>주사위 굴리기!</span>
+                                <i class="fa-solid fa-dice-five"></i>
+                            </button>
+                        </div>
+
+                        <div class="status-box">
+                            <div class="status-row">
+                                <span class="label">현재 위치:</span>
+                                <span class="val highlight" id="player-pos-name">합정 LP펍</span>
+                            </div>
+                            <div class="status-row">
+                                <span class="label">미션 진행도:</span>
+                                <span class="val" id="player-mission-status">4 / 4 완료</span>
+                            </div>
+                            <div class="status-row">
+                                <span class="label">적립 리워드:</span>
+                                <span class="val" id="player-reward-status">Vinyl Explorer 배지 + 100 K-Coin</span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Hapjeong Missions checklist -->
+                        <div class="mission-checklist-box">
+                            <h4><i class="fa-solid fa-record-vinyl"></i> 합정 LP펍 4대 미션</h4>
+                            <div class="checklist">
+                                <div class="check-item done"><i class="fa-solid fa-circle-check"></i> 미션 1: GPS 도착 인증 (+20 K-Coin)</div>
+                                <div class="check-item done"><i class="fa-solid fa-circle-check"></i> 미션 2: LP 신청곡 요청 (+20 K-Coin)</div>
+                                <div class="check-item done"><i class="fa-solid fa-circle-check"></i> 미션 3: 로컬 메뉴 주문 (+20 K-Coin)</div>
+                                <div class="check-item done"><i class="fa-solid fa-circle-check"></i> 미션 4: Vinyl Moment 인증샷 (+40 K-Coin)</div>
+                            </div>
+                        </div>
+
+                        <div class="recent-event-box">
+                            <h4><i class="fa-solid fa-bolt"></i> 미션 이벤트 로그</h4>
+                            <div id="event-log-list" class="log-list">
+                                <div class="log-item">🎉 합정 LP펍 미션 4/4 완료! 🏅 Vinyl Explorer 배지 & 100 K-Coin 적립!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- K-MARBLE Board Grid -->
+                    <div class="board-container glass-panel">
+                        <div class="blue-marble-board" id="board-grid">
+                            <div class="board-center">
+                                <div class="center-title">
+                                    <h2>K-MARBLE</h2>
+                                    <h3>SEOUL LOCAL BOARD</h3>
+                                    <p>Turn Seoul into Your Game Board</p>
+                                </div>
+                                <div class="golden-key-deck" id="deck-golden-key">
+                                    <div class="deck-card">
+                                        <div class="deck-icon">🔑</div>
+                                        <span>GOLDEN KEY</span>
+                                        <small>로컬 혜택 뽑기</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Persona -->
+            <section id="tab-persona" class="tab-pane">
+                <div class="persona-container">
+                    <div class="persona-card glass-panel">
+                        <div class="persona-header">
+                            <div class="persona-avatar">
+                                <span>👩🏽‍🦱</span>
+                            </div>
+                            <div>
+                                <h2>지니 Genie (25)</h2>
+                                <p class="subtext">스페인 출신 자유여행객 (FIT) | 로컬 문화 체험형 유저</p>
+                            </div>
+                        </div>
+
+                        <div class="persona-body">
+                            <div class="info-block">
+                                <h4><i class="fa-solid fa-bullseye"></i> 지니의 기대 사항 (User Expectations)</h4>
+                                <ul>
+                                    <li>유명 관광지가 아닌 서울의 숨은 로컬 장소 추천</li>
+                                    <li>영어로 제공되는 장소 정보와 문화적 배경 스토리</li>
+                                    <li>현재 위치에서 가까운 미션과 예상 이동 시간 확인</li>
+                                    <li>미션 수행 방법과 리워드의 명확한 안내</li>
+                                    <li>별도 앱 설치 없이 빠르고 간편한 웹 이용</li>
+                                    <li>길을 잃지 않고 찾아갈 수 있는 지도 연동</li>
+                                    <li>여행 경험을 배지와 기록으로 남기고 SNS 공유</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-block">
+                                <h4><i class="fa-solid fa-triangle-exclamation"></i> 핵심 Pain Point</h4>
+                                <ul>
+                                    <li>유명 관광지 중심의 반복적인 추천 및 광고성 게시물</li>
+                                    <li>영어로 된 로컬 정보 부족 및 문화적 맥락 이해 어려움</li>
+                                    <li>장소를 찾더라도 무엇을 주문하고 행동할지 알기 어려움</li>
+                                    <li>여러 플랫폼을 번갈아 확인해야 하는 정보 탐색 피로감</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="strategy-card glass-panel">
+                        <h3><i class="fa-solid fa-shield-halved"></i> K-MARBLE의 핵심 해결 방식</h3>
+                        <div class="mechanics-grid">
+                            <div class="mech-item">
+                                <div class="mech-icon">📍</div>
+                                <h4>위치 & 취향 기반 추천</h4>
+                                <p>앱 설치 없이 웹 접속 + 위치 허용만으로 현재 위치 0.8km 거리의 '합정 LP펍 미션' 추천.</p>
+                            </div>
+                            <div class="mech-item">
+                                <div class="mech-icon">🎵</div>
+                                <div class="badge-mini">문화 스토리</div>
+                                <h4>문화적 맥락 & 영어 팁</h4>
+                                <p>합정 인디음악 문화 배경 설명 및 "Could you play this song, please?" 회화 가이드 제공.</p>
+                            </div>
+                            <div class="mech-item">
+                                <div class="mech-icon">🏅</div>
+                                <h4>단계별 4대 인증 미션</h4>
+                                <p>GPS 도착, LP 신청곡, 메뉴 주문, 사진 인증을 거쳐 Vinyl Explorer 배지 + 100 K-Coin 적립.</p>
+                            </div>
+                            <div class="mech-item">
+                                <div class="mech-icon">🎁</div>
+                                <h4>실질적 혜택 & 바이럴</h4>
+                                <p>제휴 카페 할인/굿즈 교환 및 인스타그램 스토리 공유로 망원시장/한강 다음 미션 자동 오픈.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-backdrop" class="modal-backdrop">
+        <div class="modal-content glass-panel">
+            <button id="modal-close" class="modal-close-btn">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
